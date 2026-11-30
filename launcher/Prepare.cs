@@ -21,9 +21,18 @@ static class Prepare
         string baseDir = AppContext.BaseDirectory;
         string gameDir = Path.Combine(baseDir, "game");
         string staging = gameDir + ".partial";
+        // Which copy "game" was made from; written last, so a setup that stops part way never matches.
+        string stamp = gameDir + ".source";
         try
         {
             Progress(0, "Checking your copy");
+            string source = SourceId(input);
+            if (File.Exists(Path.Combine(gameDir, "default.xex")) && File.Exists(stamp) && File.ReadAllText(stamp) == source)
+            {
+                Progress(1, "Already built");
+                return 0;
+            }
+            if (File.Exists(stamp)) File.Delete(stamp);
             if (Directory.Exists(staging)) Directory.Delete(staging, true);
 
             if (Directory.Exists(input) && File.Exists(Path.Combine(input, "default.xex")))
@@ -55,6 +64,7 @@ static class Prepare
                 return Fail(4, "The game unpacked, but default.xex is missing or invalid.");
             if (Directory.Exists(gameDir)) Directory.Delete(gameDir, true);
             Directory.Move(staging, gameDir);
+            File.WriteAllText(stamp, source);
             Progress(1, "Game set up");
             return 0;
         }
@@ -63,6 +73,19 @@ static class Prepare
             try { if (Directory.Exists(staging)) Directory.Delete(staging, true); } catch { }
             return Fail(1, "Setup failed: " + ex.Message);
         }
+    }
+
+    /// <summary>The picked copy's full path, size and time; a different copy, or a changed one, differs.</summary>
+    static string SourceId(string input)
+    {
+        string full = Path.GetFullPath(input);
+        if (File.Exists(full))
+        {
+            var info = new FileInfo(full);
+            return FormattableString.Invariant($"{full}|{info.Length}|{info.LastWriteTimeUtc.Ticks}");
+        }
+        var xex = new FileInfo(Path.Combine(full, "default.xex"));
+        return xex.Exists ? FormattableString.Invariant($"{full}|{xex.Length}|{xex.LastWriteTimeUtc.Ticks}") : full;
     }
 
     static void CopyFolder(string from, string to)
