@@ -4,7 +4,7 @@ namespace Nhl3on3Launcher;
 
 public sealed class LauncherForm : Form
 {
-    const uint TitleId = 0x58410975;  // 3 on 3 NHL Arcade
+    internal const uint TitleId = 0x58410975;  // 3 on 3 NHL Arcade
     const string GameExe = "nhl3on3.exe";
 
     readonly string _baseDir = AppContext.BaseDirectory;
@@ -84,7 +84,7 @@ public sealed class LauncherForm : Form
     }
 
     /// <summary>Looks for the game's STFS package in the launcher folder and a few levels below it.</summary>
-    static string? FindPackage(string root)
+    internal static string? FindPackage(string root)
     {
         var options = new EnumerationOptions { RecurseSubdirectories = true, MaxRecursionDepth = 4, IgnoreInaccessible = true };
         foreach (string file in Directory.EnumerateFiles(root, "*", options))
