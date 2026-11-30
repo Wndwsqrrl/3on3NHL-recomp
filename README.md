@@ -5,6 +5,8 @@
 [![License: MIT](https://img.shields.io/github/license/Wndwsqrrl/3on3NHL-recomp)](LICENSE)
 ![Platform: Windows x64](https://img.shields.io/badge/platform-Windows%20x64-blue)
 
+<a href="https://recomplauncher.com/game/3on3nhl-recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 A native PC port of **3 on 3 NHL Arcade** (Xbox 360, Xbox Live Arcade, 2009), made by statically
 recompiling the original PowerPC executable to C++ with
 [ReXGlue](https://github.com/rexglue/rexglue-sdk). No emulator at runtime.

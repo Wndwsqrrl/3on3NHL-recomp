@@ -87,6 +87,8 @@ One folder containing:
 - from `out/build/win-amd64-release/`: `nhl3on3.exe`, `rexruntime.dll`, `rexgpu-xenos.dll`, `nhl3on3.toml`
 - from `out/launcher/`: `NHL 3on3 Launcher.exe`
 - `dist/README.txt`
+- `dist/recomplauncher.json`, at the top of the folder next to `nhl3on3.exe` (it lets
+  [RecompLauncher](https://recomplauncher.com) set the game up and start it)
 - `dist/licenses/` as `licenses/`, plus this repository's `LICENSE` as `licenses/nhl3on3.txt`
 
 Never include anything from `game/` or `generated/`.

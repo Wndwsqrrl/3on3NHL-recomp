@@ -1,0 +1,54 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "3 on 3 NHL Arcade",
+  "repo": "Wndwsqrrl/3on3NHL-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your 3 on 3 NHL Arcade Xbox Live Arcade package (the file inside 58410975\\000D0000), its folder, or an already extracted folder with default.xex.",
+      "formats": [{ "type": "file" }, { "type": "folder" }],
+      "check": { "ids": ["58410975"] }
+    }
+  ],
+  "prepare": {
+    "program": ["NHL 3on3 Launcher.exe"],
+    "args": ["--prepare", "--game={input:game}"],
+    "label": "Unpacking your game package",
+    "done": ["{install}/game/default.xex"]
+  },
+  "start": {
+    "program": ["nhl3on3.exe"],
+    "args": ["--user_data_root={data}"]
+  },
+  "saves": ["{data}"],
+  "folders": {
+    "saves": [{ "path": "{data}" }],
+    "logs": [{ "path": "{install}/logs" }]
+  },
+  "settings": [
+    {
+      "id": "window", "label": "Window", "in": "args",
+      "help": "Fullscreen fills your screen. Windowed opens the game in a window.",
+      "choices": [
+        { "label": "Fullscreen", "args": [] },
+        { "label": "Windowed", "args": ["--fullscreen=false"] }
+      ]
+    },
+    {
+      "id": "vsync", "label": "V-Sync", "in": "args",
+      "help": "Waits for your screen's refresh, so the picture never tears.",
+      "choices": [
+        { "label": "On", "args": [] },
+        { "label": "Off", "args": ["--vsync=false"] }
+      ]
+    }
+  ],
+  "actions": [
+    { "id": "saves", "label": "Saves", "help": "Your profile, achievements and the shader cache.", "open": "saves" },
+    { "id": "logs", "label": "Logs", "help": "A log of each session, for bug reports.", "open": "logs" }
+  ],
+  "system": {
+    "windows": { "version": "10" }
+  }
+}
